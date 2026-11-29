@@ -130,6 +130,8 @@ export const Item = () => {
 }
 ```
 
+`vite.config.ts` の `build.modulePreload: false` は消さないでください。Vite は動的 import の前にチャンクを先読み（modulepreload）しますが、先読みの URL はページ（ホスト）の origin の `/` から組み立てられるため、CDN にあるアイテムのチャンクではなく、ホストの `/nodeMaterial-*.js` を取りに行って HTML が返ります。
+
 ビルド後、アイテムのチャンク（`dist/__federation_expose_Item-*.js` と遅延読み込みするチャンク）が `importShared('three/webgpu')`・`importShared('three/tsl')` で読んでいて、同梱の `__federation_shared_three*` や `three.core-*.js` を直接 import していないことを確かめてください。次のコマンドで何も出なければ大丈夫です（ファイル名が出たら、そのファイルが同梱の three を読んでいます）。
 
 ```bash
