@@ -44,6 +44,15 @@ export default defineConfig({
           singleton: true,
           version: '0.0.0',
         },
+        // WebGPU 用。ホストの WebGPURenderer と同じ実体を借りる（自前で持つと three.core が二重になる）
+        'three/webgpu': {
+          singleton: true,
+          version: '0.0.0',
+        },
+        'three/tsl': {
+          singleton: true,
+          version: '0.0.0',
+        },
         '@react-three/fiber': {
           singleton: true,
           requiredVersion: '*',
