@@ -44,6 +44,15 @@ export default defineConfig({
           singleton: true,
           version: '0.0.0',
         },
+        // WebGPU 用。ホストの WebGPURenderer と同じ実体を借りる（自前で持つと three.core が二重になる）
+        'three/webgpu': {
+          singleton: true,
+          version: '0.0.0',
+        },
+        'three/tsl': {
+          singleton: true,
+          version: '0.0.0',
+        },
         '@react-three/fiber': {
           singleton: true,
           requiredVersion: '*',
@@ -76,6 +85,10 @@ export default defineConfig({
     minify: false,
     cssCodeSplit: false,
     assetsDir: '',
+    // 動的 import の先読み（modulepreload）を出さない。先読みの URL はページ（ホスト）の origin の
+    // `/` から組み立てられるので、CDN にあるアイテムのチャンクではなくホストの SPA の HTML を取りに行く
+    // （本物の import はチャンクからの相対で CDN から読めるので、先読みは無駄なリクエストになるだけ）
+    modulePreload: false,
   },
   resolve: {
     alias: {
