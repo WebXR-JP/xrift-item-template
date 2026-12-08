@@ -47,25 +47,25 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
 これにより、アドオンモジュールがアイテムチャンクにインライン化されることを防ぎます。インライン化された場合、`@xrift/code-security` によって `new Worker()` などが critical 違反として検出される問題が発生します。
 
-## WebGPU 対応
+## 対応するエンジンの版
 
-XRift ではワールドごとに WebGL（`WebGLRenderer`）と WebGPU（`WebGPURenderer`）のどちらで描くかが決まります。アイテムは、どちらのレンダラーで描けるかを `xrift.json` の `item.supportedRenderers` で宣言します。
+XRift ではワールドごとに、ワールドを動かすエンジンの版（`v1` / `v2`）が決まります。v1 と v2 ではホストから共有される `@react-three/fiber` などの版が違うため、アイテムはどちらの版で動くかを `xrift.json` の `item.supportedEngines` で宣言します。
 
 ```json
 {
   "item": {
-    "supportedRenderers": ["webgl", "webgpu"]
+    "supportedEngines": ["v2"]
   }
 }
 ```
 
 | 値 | 意味 |
 | --- | --- |
-| `["webgl"]` | WebGL のワールドだけで使う（未設定のときはこれと同じ） |
-| `["webgpu"]` | WebGPU のワールドだけで使う。`three/webgpu` の NodeMaterial や TSL を前提にしたアイテム |
-| `["webgl", "webgpu"]` | 両方で使う。レンダラーに合わせて素材を切り替えるアイテム |
+| `["v1"]` | v1 のワールドだけで使う（未設定のときはこれと同じ） |
+| `["v2"]` | v2 のワールドだけで使う。WebGPURenderer（`three/webgpu` の NodeMaterial や TSL）を前提にしたアイテムはこちら |
+| `["v1", "v2"]` | 両方で使う。両方の版の共有依存で動くことを確かめたアイテム |
 
-`MeshStandardMaterial` など通常のマテリアルだけで作ったアイテムは、WebGPU でも描けることが多いですが、宣言していないレンダラーのワールドには置けません。WebGPU でも確かめたら `"webgpu"` を足してください。
+宣言していない版のワールドには置けません。
 
 ### `three/webgpu`・`three/tsl` の読み込み方
 
