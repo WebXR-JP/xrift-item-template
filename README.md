@@ -31,7 +31,7 @@ npm run build
 | `@react-three/drei` | ^10.7.3 |
 | `@react-three/uikit` | ^1.0.0 |
 | `@pmndrs/uikit` | ^1.0.0 |
-| `@xrift/world-components` | ^0.41.0 |
+| `@xrift/world-components` | ^0.80.0 |
 
 ### `three/addons` について
 
